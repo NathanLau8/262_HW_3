@@ -3,16 +3,18 @@ title: "HW 3"
 format: html
 editor: visual
 author: "Nathan Lau"
-date: "May 12, 2026"
+date: "May 13, 2026"
 ---
 
-## Part 1 - Build the Dataset
+## Setup - Load Packages
 ```{r}
 #load packages
 library(tidyverse)
 library(here)
 library(ggplot2)
 ```
+
+## Part 1 - Build the Dataset
 
 Create a data frame with 365 rows representing daily air quality readings at a monitoring station
 ```{r}
@@ -37,6 +39,8 @@ risk = NA
 air_qual <- data.frame(day = day, pm25 = pm25, season = season, risk = risk)
 ```
 
+##Part 2– Classify Risk with a For Loop
+
 Using a for loop, fill in the risk column for each day based on the following PM2.5 thresholds
 ```{r}
 #initialize the max_unhealthy_streak variable to store the longest streak
@@ -60,5 +64,41 @@ if (air_qual$risk[i] == "unhealthy") { #count if risk value is unhealthy
     unhealthy_streak <- 0 #if risk doesn't equal unhealthy, set the current streak to zero
   }
 }
+```
 
+## Part 3 - Seasonal Summary with a For Loop
+
+Write a for loop that computes number of days in each season that fall into unhealthy risk category
+```{r}
+#initialize variables that count unhealthy risk days for each season
+winter_unhealthy = 0
+spring_unhealthy = 0
+summer_unhealthy = 0
+fall_unhealthy = 0
+
+#create loops for each season to count unhealthy risk days
+for(i in 1:length(pm25)) {
+  if (air_qual$risk[i] == "unhealthy" && air_qual$season[i] == "winter") { #count if risk value is unhealthy AND season value is winter
+    winter_unhealthy <- winter_unhealthy + 1 #if so, add 1 to winter_unhealthy
+  } else {
+    winter_unhealthy <- winter_unhealthy #if risk doesn't equal unhealthy, keep the winter_unhealthy count the same
+  }
+  
+    if (air_qual$risk[i] == "unhealthy" && air_qual$season[i] == "spring") { #count if risk value is unhealthy AND season value is spring
+    spring_unhealthy <- spring_unhealthy + 1 #if so, add 1 to spring_unhealthy
+  } else {
+    spring_unhealthy <- spring_unhealthy #if risk doesn't equal unhealthy, keep the spring_unhealthy count the same
+  }
+  
+      if (air_qual$risk[i] == "unhealthy" && air_qual$season[i] == "summer") { #count if risk value is unhealthy AND season value is summer
+    summer_unhealthy <- summer_unhealthy + 1 #if so, add 1 to summer_unhealthy
+  } else {
+    summer_unhealthy <- summer_unhealthy #if risk doesn't equal unhealthy, keep the summer_unhealthy count the same
+  }
+      if (air_qual$risk[i] == "unhealthy" && air_qual$season[i] == "fall") { #count if risk value is unhealthy AND season value is fall
+    fall_unhealthy <- fall_unhealthy + 1 #if so, add 1 to fall_unhealthy
+  } else {
+    fall_unhealthy <- fall_unhealthy #if risk doesn't equal unhealthy, keep the fall_unhealthy count the same
+  }
+}
 ```
