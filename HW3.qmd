@@ -1,0 +1,64 @@
+---
+title: "HW 3"
+format: html
+editor: visual
+author: "Nathan Lau"
+date: "May 12, 2026"
+---
+
+## Part 1 - Build the Dataset
+```{r}
+#load packages
+library(tidyverse)
+library(here)
+library(ggplot2)
+```
+
+Create a data frame with 365 rows representing daily air quality readings at a monitoring station
+```{r}
+#initialize the day variable with a sequence of numbers
+day = seq(from = 1, to = 365, by = 1)
+
+#create a sample of PM 2.5 data
+pm25 = rnorm(length(day), mean = 25, sd = 8) #daily PM2.5 concentration (µg/m³)
+
+#assign season values according to day
+season = case_when(
+  day >= 1 & day <= 90 ~ "winter",
+  day > 90 & day <= 180 ~ "spring",
+  day > 180 & day <= 279 ~ "summer",
+  day > 270 & day <= 365 ~ "fall"
+)
+
+#initialize the risk variable with NA
+risk = NA
+
+#combine all variables as columns in a data frame
+air_qual <- data.frame(day = day, pm25 = pm25, season = season, risk = risk)
+```
+
+Using a for loop, fill in the risk column for each day based on the following PM2.5 thresholds
+```{r}
+#initialize the max_unhealthy_streak variable to store the longest streak
+max_unhealthy_streak = 0
+
+#initialize an unhealthy_streak variable to store the current streak count
+unhealthy_streak <- 0
+
+#create a loop to risk values based on PM 2.5
+for(i in 1:length(pm25)) {
+  air_qual$risk[i] <- case_when(pm25[i] < 12 ~ "good",
+            pm25[i] >= 12 & pm25[i] <= 35.4 ~ "moderate",
+            pm25[i] > 35.4 ~ "unhealthy")
+  
+if (air_qual$risk[i] == "unhealthy") { #count if risk value is unhealthy
+    unhealthy_streak <- unhealthy_streak + 1 #if so, add 1
+    if (unhealthy_streak > max_unhealthy_streak) {
+      max_unhealthy_streak <- unhealthy_streak #if the current streak count exceeds the max_unhealthy_streak count then replace with unhealthy_streak value
+    }
+  } else {
+    unhealthy_streak <- 0 #if risk doesn't equal unhealthy, set the current streak to zero
+  }
+}
+
+```
