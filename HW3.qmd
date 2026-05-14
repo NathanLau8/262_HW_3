@@ -102,3 +102,27 @@ for(i in 1:length(pm25)) {
   }
 }
 ```
+
+## Part 4 – Visualize and Report
+
+Produce two plots:
+1. A time series or histogram showing PM2.5 concentration across the year, colored or faceted by season
+2. A bar chart showing the count of days in each risk category
+```{r}
+#time series showing PM 2.5 per day, colored by season
+line_plot <- ggplot(air_qual, aes(x = day, y = pm25)) +
+  geom_line(aes(color = season)) +
+  labs(x = "Day", y = "PM 2.5 (µg/m³)", title = sprintf("Maximum consecutive days of unhealthy air quality was %d days", max_unhealthy_streak)) +
+  theme_minimal()
+line_plot
+
+#bar chart showing count of days per risk category
+bar_chart <- ggplot(air_qual, aes(risk)) +
+  geom_bar(fill = "blue") +
+  labs(x = "Risk level", y = "Count of days", title = sprintf("Maximum consecutive days of unhealthy air quality was %d days", max_unhealthy_streak)) + 
+  theme_minimal()
+bar_chart
+```
+
+## Findings
+For the year, the number of unhealthy air quality days totalled 33 days, or less than 10% of total days with PM 2.5 measurements. The highest count of unhealthy days occurred in winter with 16 days with PM 2.5 above 35.4 µg/m³. Winter also saw the highest recorded PM 2.5 measurement at 55.6 µg/m³. While further investigation is needed, the data suggests that winter may benefit PM 2.5 reducing actions. These actions should be ready to deploy on short notice as the maximum consecutive days of unhealthy air quality only lasted two days, so there is little advance notice of unhealthy air quality and the unhealthy air quality does not seem to persist.
